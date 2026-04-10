@@ -1,0 +1,72 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type ProductCategory = 
+ variant {
+   eco;
+   frames;
+   photo;
+   premium;
+   specialty;
+   standard;
+ };
+type Product = 
+ record {
+   category: ProductCategory;
+   description: text;
+   id: nat;
+   imageUrl: text;
+   isAvailable: bool;
+   name: text;
+   pricePerSheet: nat;
+   weight: opt nat;
+ };
+type OrderStatus = 
+ variant {
+   delivered;
+   outForDelivery;
+   printing;
+   processing;
+   readyForPickup;
+ };
+type Order = 
+ record {
+   createdAt: int;
+   customerName: text;
+   deliveryAddress: text;
+   id: nat;
+   owner: principal;
+   phone: text;
+   printFileRef: text;
+   productId: nat;
+   quantity: nat;
+   status: OrderStatus;
+   updatedAt: int;
+ };
+type CreateOrderRequest = 
+ record {
+   customerName: text;
+   deliveryAddress: text;
+   phone: text;
+   printFileRef: text;
+   productId: nat;
+   quantity: nat;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  filterProductsByCategory: (category: ProductCategory) ->
+   (vec Product) query;
+  filterProductsByWeight: (weight: nat) -> (vec Product) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMyOrders: () -> (vec Order) query;
+  getOrder: (id: nat) -> (opt Order) query;
+  getProduct: (id: nat) -> (opt Product) query;
+  isCallerAdmin: () -> (bool) query;
+  listProducts: () -> (vec Product) query;
+  placeOrder: (req: CreateOrderRequest) -> (Order);
+  updateOrderStatus: (id: nat, status: OrderStatus) -> (bool);
+}

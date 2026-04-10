@@ -1,0 +1,21 @@
+{
+  "overview": "Comet Prints is a premium on-demand printout delivery service. Customers can browse a rich catalog of paper types and photo frames, upload their files, place an order, and track delivery in real time — all within minutes.",
+  "features": [
+    "Product catalog with 10 premium paper types and 8 gift frame varieties",
+    "Dedicated Frames & Gifting section with rich product imagery",
+    "Editable SVG logo in header",
+    "Order placement with file upload (PDF/JPG/PNG)",
+    "Real-time order tracking dashboard",
+    "Secure login via Internet Identity"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "print",
+    "delivery",
+    "frames",
+    "gifting",
+    "ecommerce",
+    "on-demand"
+  ],
+  "last_updated": "2026-04-10T12:01:52.787Z"
+}

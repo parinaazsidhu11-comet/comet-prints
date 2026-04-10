@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0.01 0;
+    --foreground: 0.2 0.01 250;
+    --card: 1.0 0.01 0;
+    --card-foreground: 0.2 0.01 250;
+    --popover: 1.0 0.01 0;
+    --popover-foreground: 0.2 0.01 250;
+
+    --primary: 0.3 0.12 250;
+    --primary-foreground: 0.98 0.01 0;
+
+    --secondary: 0.96 0.02 0;
+    --secondary-foreground: 0.28 0.01 250;
+    --muted: 0.93 0.02 0;
+    --muted-foreground: 0.5 0.03 250;
+
+    --accent: 0.68 0.18 70;
+    --accent-foreground: 0.98 0.01 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 0;
+
+    --border: 0.9 0.01 0;
+    --input: 0.93 0.02 0;
+    --ring: 0.3 0.12 250;
+
+    --warning: 0.75 0.18 85;
+
+    --chart-1: 0.68 0.18 70;
+    --chart-2: 0.3 0.12 250;
+    --chart-3: 0.65 0.15 200;
+    --chart-4: 0.72 0.14 130;
+    --chart-5: 0.6 0.12 290;
+
+    --sidebar: 0.98 0.01 0;
+    --sidebar-foreground: 0.2 0.01 250;
+    --sidebar-primary: 0.3 0.12 250;
+    --sidebar-primary-foreground: 0.98 0.01 0;
+    --sidebar-accent: 0.93 0.02 0;
+    --sidebar-accent-foreground: 0.28 0.01 250;
+    --sidebar-border: 0.9 0.01 0;
+    --sidebar-ring: 0.3 0.12 250;
+  }
+
+  .dark {
+    --background: 0.12 0.02 250;
+    --foreground: 0.92 0.02 0;
+    --card: 0.16 0.02 250;
+    --card-foreground: 0.92 0.02 0;
+    --popover: 0.2 0.02 250;
+    --popover-foreground: 0.92 0.02 0;
+
+    --primary: 0.72 0.14 70;
+    --primary-foreground: 0.12 0.02 250;
+
+    --secondary: 0.2 0.02 250;
+    --secondary-foreground: 0.85 0.02 0;
+    --muted: 0.2 0.02 250;
+    --muted-foreground: 0.55 0.02 0;
+
+    --accent: 0.72 0.14 70;
+    --accent-foreground: 0.12 0.02 250;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.12 0.02 250;
+
+    --border: 0.28 0.02 250;
+    --input: 0.28 0.02 250;
+    --ring: 0.72 0.14 70;
+
+    --chart-1: 0.72 0.14 70;
+    --chart-2: 0.65 0.15 200;
+    --chart-3: 0.72 0.14 130;
+    --chart-4: 0.6 0.12 290;
+    --chart-5: 0.75 0.16 250;
+
+    --sidebar: 0.16 0.02 250;
+    --sidebar-foreground: 0.92 0.02 0;
+    --sidebar-primary: 0.72 0.14 70;
+    --sidebar-primary-foreground: 0.12 0.02 250;
+    --sidebar-accent: 0.2 0.02 250;
+    --sidebar-accent-foreground: 0.85 0.02 0;
+    --sidebar-border: 0.28 0.02 250;
+    --sidebar-ring: 0.72 0.14 70;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--accent)) 0%,
+      oklch(var(--primary) / 0.8) 100%
+    );
+  }
+
+  .shadow-premium {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Image Loading & Animations */
+  .image-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .skeleton {
+    @apply bg-muted animate-pulse rounded-lg;
+  }
+
+  .skeleton-image {
+    @apply w-full h-64 bg-muted animate-pulse rounded-lg;
+  }
+
+  /* Logo theming support */
+  .logo-svg {
+    transition: filter 0.3s ease-out;
+  }
+
+  .dark .logo-svg {
+    filter: brightness(1.1);
+  }
+
+  /* Product card hover lift effect */
+  .product-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .product-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Frames section styling */
+  .frames-section {
+    background: linear-gradient(
+      to bottom,
+      oklch(var(--background)) 0%,
+      oklch(var(--muted) / 0.4) 100%
+    );
+  }
+
+  .frame-card {
+    @apply relative overflow-hidden rounded-lg border border-border transition-smooth;
+    border-left: 4px solid oklch(var(--accent));
+  }
+
+  .frame-card:hover {
+    @apply shadow-elevated;
+    transform: translateY(-2px);
+  }
+
+  /* Gold accent stripe for premium feel */
+  .accent-stripe {
+    position: relative;
+  }
+
+  .accent-stripe::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: oklch(var(--accent));
+  }
+
+  /* Image container with aspect ratio */
+  .image-container {
+    @apply overflow-hidden rounded-lg bg-muted;
+    aspect-ratio: 16 / 9;
+  }
+
+  .image-container img {
+    @apply w-full h-full object-cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-smooth {
+    transition: none;
+  }
+}
